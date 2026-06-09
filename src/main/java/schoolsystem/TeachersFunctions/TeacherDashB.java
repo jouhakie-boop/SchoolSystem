@@ -401,7 +401,27 @@ private boolean isEmpty(String... fields) {
     // 2. SEARCH STUDENT (SELECT)
     // =========================
     else if (choice == 1) {
-            String id = JOptionPane.showInputDialog(this, "Enter Student ID:");
+
+        String id = JOptionPane.showInputDialog(this, "Enter Student ID:");
+        
+        
+
+        if (id == null) {
+            return; // user pressed Cancel
+        }
+
+        id = id.trim(); // CLEAN INPUT FIRST
+
+        if (id.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please input an ID!",
+                    "Validation Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+ 
         try {
 
             Connection conn = DriverManager.getConnection(
