@@ -32,6 +32,7 @@ private JTextField[][] netWeek = new JTextField[10][5];
 
 private JTextField[] osName = new JTextField[10];
 private JTextField[][] osWeek = new JTextField[10][5];
+
     public JamesEarlAttendance() {
 
         setSize(1000, 700);
@@ -46,7 +47,7 @@ private JTextField[][] osWeek = new JTextField[10][5];
         pnlSideBar.setBackground(Color.decode("#c0c0c0"));
         add(pnlSideBar);
 
-        JLabel lblMenu = new JLabel("James Earl Amodia");
+        JLabel lblMenu = new JLabel("Subject");
         lblMenu.setBounds(20, 40, 150, 30);
         pnlSideBar.add(lblMenu);
 
@@ -153,8 +154,9 @@ for (int i = 0; i < 10; i++) {
     panel.setLayout(null);
     panel.setBackground(Color.WHITE);
 
-    JLabel title = new JLabel("Integrative Attendance", SwingConstants.CENTER);
+    JLabel title = new JLabel("Intergrative Attendance", SwingConstants.CENTER);
     title.setBounds(0, 10, 760, 40);
+    title.setFont(new Font("Arial", Font.BOLD, 24));
     panel.add(title);
 
     panel.add(createLabel("Name", 80, 80));
@@ -199,6 +201,7 @@ btnUpdate2.addActionListener(this);
 
     JLabel title = new JLabel("Computer Programming Attendance", SwingConstants.CENTER);
     title.setBounds(0, 10, 760, 40);
+    title.setFont(new Font("Arial", Font.BOLD, 24));
     panel.add(title);
 
      panel.add(createLabel("Name", 80, 80));
@@ -242,7 +245,9 @@ btnUpdate5.addActionListener(this);
     panel.setLayout(null);
     panel.setBackground(Color.WHITE);
 
-    JLabel title = new JLabel("Network Attendance", SwingConstants.CENTER);
+    JLabel title = new JLabel("Network Administration Attendance", SwingConstants.CENTER);
+    title.setBounds(0, 10, 760, 40);
+    title.setFont(new Font("Arial", Font.BOLD, 24));
     panel.add(title);
 
    panel.add(createLabel("Name", 80, 80));
@@ -284,6 +289,8 @@ btnUpdate3.addActionListener(this);
     panel.setBackground(Color.WHITE);
 
     JLabel title = new JLabel("Operating System Attendance", SwingConstants.CENTER);
+    title.setBounds(0, 10, 760, 40);
+    title.setFont(new Font("Arial", Font.BOLD, 24));
     panel.add(title);
 
     panel.add(createLabel("Name", 80, 80));
@@ -365,7 +372,7 @@ else if (e.getSource() == btnSubmit) {
     pst.executeUpdate();
 }
 
-        pst.executeUpdate();
+       
 
         JOptionPane.showMessageDialog(this,
                 "OOP Attendance saved successfully!");
@@ -416,7 +423,7 @@ else if (e.getSource() == btnSubmit2) {
     pst.executeUpdate();
 }
 
-        pst.executeUpdate();
+     
 
         JOptionPane.showMessageDialog(this,
                 "Integrative Attendance saved successfully!");
@@ -467,7 +474,7 @@ else if (e.getSource() == btnSubmit2) {
     pst.executeUpdate();
 }
 
-        pst.executeUpdate();
+      
 
         JOptionPane.showMessageDialog(this,
                 "OOP Attendance saved successfully!");
@@ -514,7 +521,7 @@ else if (e.getSource() == btnSubmit4) {
     pst.executeUpdate();
 }
 
-        pst.executeUpdate();
+     
 
         JOptionPane.showMessageDialog(this,
                 "OOP Attendance saved successfully!");
@@ -560,7 +567,7 @@ else if (e.getSource() == btnSubmit4) {
     pst.executeUpdate();
 }
 
-        pst.executeUpdate();
+     
 
         JOptionPane.showMessageDialog(this,
                 "OOP Attendance saved successfully!");
