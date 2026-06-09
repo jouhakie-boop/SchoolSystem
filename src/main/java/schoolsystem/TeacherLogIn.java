@@ -127,7 +127,7 @@ public class TeacherLogIn extends JFrame implements ActionListener {
    @Override
  
 public void actionPerformed(ActionEvent e) {
-    dispose();
+   
     if (e.getSource() == btnLogin) {
 
         String username = txtUser.getText().trim();
@@ -184,5 +184,4 @@ public void actionPerformed(ActionEvent e) {
    
    }
 }
-
 
