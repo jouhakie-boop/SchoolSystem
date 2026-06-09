@@ -12,26 +12,18 @@ public class JamesEarlAttendance extends JFrame implements ActionListener {
     private JPanel pnlSideBar, pnlMain;
     private CardLayout cardLayout;
     
-// OOP
+
 private JTextField[] oopName = new JTextField[10];
 private JTextField[][] oopWeek = new JTextField[10][5];
-// INTEG
 private JTextField[] integName = new JTextField[10];
 private JTextField[][] integWeek = new JTextField[10][5];
-
-// CP
-
 private JTextField[] cpName = new JTextField[10];
 private JTextField[][] cpWeek = new JTextField[10][5];
-// NET
-
 private JTextField[] netName = new JTextField[10];
 private JTextField[][] netWeek = new JTextField[10][5];
-
-// OS
-
 private JTextField[] osName = new JTextField[10];
 private JTextField[][] osWeek = new JTextField[10][5];
+
     public JamesEarlAttendance() {
 
         setSize(1000, 700);
@@ -39,7 +31,6 @@ private JTextField[][] osWeek = new JTextField[10][5];
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         getContentPane().setBackground(Color.WHITE);
 
-        // ================= SIDEBAR =================
         pnlSideBar = new JPanel();
         pnlSideBar.setLayout(null);
         pnlSideBar.setBounds(0, 0, 180, 750);
@@ -62,7 +53,6 @@ private JTextField[][] osWeek = new JTextField[10][5];
         pnlSideBar.add(btnNetAd);
         pnlSideBar.add(btnOS);
 
-        // ================= MAIN PANEL =================
         cardLayout = new CardLayout();
         pnlMain = new JPanel(cardLayout);
         pnlMain.setBounds(200, 0, 800, 550);
@@ -75,14 +65,12 @@ private JTextField[][] osWeek = new JTextField[10][5];
 
         add(pnlMain);
 
-        // ================= BUTTONS =================
         btnback = new JButton("Back");
         btnback.setBounds(650, 620, 100, 30);
         add(btnback);
 
         
 
-        // ================= ACTIONS =================
         btnOOP.addActionListener(this);
         btnInteg.addActionListener(this);
         btnCP.addActionListener(this);
@@ -94,7 +82,6 @@ private JTextField[][] osWeek = new JTextField[10][5];
 
     }
 
-    // ================= OOP PANEL (WITH DEFAULT "PRESENT") =================
    private JPanel createOOPPanel() {
 
     JPanel panel = new JPanel();
@@ -105,12 +92,7 @@ private JTextField[][] osWeek = new JTextField[10][5];
     title.setBounds(0, 10, 760, 40);
     title.setFont(new Font("Arial", Font.BOLD, 24));
     panel.add(title);
-    
-btnUpdate = new JButton("Update");
-btnUpdate.setBounds(650, 500, 120, 30);
-panel.add(btnUpdate);
-btnUpdate.addActionListener(this);
-
+   
     panel.add(createLabel("Name", 80, 80));
     panel.add(createLabel("Week 1", 200, 80));
     panel.add(createLabel("Week2 ", 280, 80));
@@ -118,7 +100,7 @@ btnUpdate.addActionListener(this);
     panel.add(createLabel("Week 4", 440, 80));
     panel.add(createLabel("Week 5", 520, 80));
 
-    int yStart = 120;
+   int yStart = 120;
 
 for (int i = 0; i < 10; i++) {
 
@@ -131,6 +113,10 @@ for (int i = 0; i < 10; i++) {
             addField(panel, "", 200 + (j * 80), y, 70, 30);
     }
 }
+    btnUpdate = new JButton("Update");
+    btnUpdate.setBounds(650, 500, 120, 30);
+    panel.add(btnUpdate);
+    btnUpdate.addActionListener(this);
 
     btnSubmit = new JButton("Submit");
     btnSubmit.setBounds(520, 500, 120, 30);
@@ -148,10 +134,12 @@ for (int i = 0; i < 10; i++) {
     return lbl;
 }
   private JPanel createIntegPanel() {
+      
 
     JPanel panel = new JPanel();
     panel.setLayout(null);
     panel.setBackground(Color.WHITE);
+    
 
     JLabel title = new JLabel("Integrative Attendance", SwingConstants.CENTER);
     title.setBounds(0, 10, 760, 40);
@@ -170,11 +158,11 @@ for (int i = 0; i < 10; i++) {
 
     int y = yStart + (i * 35);
 
-    oopName[i] = addField(panel, "", 80, y, 100, 30);
+    integName[i] = addField(panel, "", 80, y, 100, 30);
 
     for (int j = 0; j < 5; j++) {
-        oopWeek[i][j] =
-            addField(panel, "", 200 + (j * 80), y, 70, 30);
+        integWeek[i][j] =
+           addField(panel, "", 200 + (j * 80), y, 70, 30);
     }
 }
 
@@ -184,9 +172,9 @@ for (int i = 0; i < 10; i++) {
     btnSubmit2.addActionListener(this);
     
     btnUpdate2 = new JButton("Update");
-btnUpdate2.setBounds(650, 500, 120, 30);
-panel.add(btnUpdate2);
-btnUpdate2.addActionListener(this);
+    btnUpdate2.setBounds(650, 500, 120, 30);
+    panel.add(btnUpdate2);
+    btnUpdate2.addActionListener(this);
 
 
     return panel;
@@ -201,25 +189,25 @@ btnUpdate2.addActionListener(this);
     title.setBounds(0, 10, 760, 40);
     panel.add(title);
 
-     panel.add(createLabel("Name", 80, 80));
+    panel.add(createLabel("Name", 80, 80));
     panel.add(createLabel("Week 1", 200, 80));
     panel.add(createLabel("Week2 ", 280, 80));
     panel.add(createLabel("Week 3", 360, 80));
     panel.add(createLabel("Week 4", 440, 80));
     panel.add(createLabel("Week 5", 520, 80));
 
-    int yStart = 120;
+   int yStart = 120;
 
 for (int i = 0; i < 10; i++) {
 
     int y = yStart + (i * 35);
 
-    JTextField name = addField(panel, "", 80, y, 100, 30);
-    JTextField w1 = addField(panel, "", 200, y, 70, 30);
-    JTextField w2 = addField(panel, "", 280, y, 70, 30);
-    JTextField w3 = addField(panel, "", 360, y, 70, 30);
-    JTextField w4 = addField(panel, "", 440, y, 70, 30);
-    JTextField w5 = addField(panel, "", 520, y, 70, 30);
+    cpName[i] = addField(panel, "", 80, y, 100, 30);
+
+    for (int j = 0; j < 5; j++) {
+        cpWeek[i][j] =
+            addField(panel, "", 200 + (j * 80), y, 70, 30);
+    }
 }
 
     btnSubmit3 = new JButton("Submit");
@@ -227,63 +215,24 @@ for (int i = 0; i < 10; i++) {
     panel.add(btnSubmit3);
     btnSubmit3.addActionListener(this);
     
-    btnUpdate5 = new JButton("Update");
-btnUpdate5.setBounds(650, 500, 120, 30);
-panel.add(btnUpdate5);
-btnUpdate5.addActionListener(this);
-
-    return panel;
-}
-
-
- private JPanel createNetAdPanel() {
-
-    JPanel panel = new JPanel();
-    panel.setLayout(null);
-    panel.setBackground(Color.WHITE);
-
-    JLabel title = new JLabel("Network Attendance", SwingConstants.CENTER);
-    panel.add(title);
-
-   panel.add(createLabel("Name", 80, 80));
-    panel.add(createLabel("Week 1", 200, 80));
-    panel.add(createLabel("Week2 ", 280, 80));
-    panel.add(createLabel("Week 3", 360, 80));
-    panel.add(createLabel("Week 4", 440, 80));
-    panel.add(createLabel("Week 5", 520, 80));
-
-    int yStart = 120;
-
-for (int i = 0; i < 10; i++) {
-
-    int y = yStart + (i * 35);
-
-    JTextField name = addField(panel, "", 80, y, 100, 30);
-    JTextField w1 = addField(panel, "", 200, y, 70, 30);
-    JTextField w2 = addField(panel, "", 280, y, 70, 30);
-    JTextField w3 = addField(panel, "", 360, y, 70, 30);
-    JTextField w4 = addField(panel, "", 440, y, 70, 30);
-    JTextField w5 = addField(panel, "", 520, y, 70, 30);
-}
-
-    btnSubmit4 = new JButton("Submit");
-    btnSubmit4.setBounds(520, 500, 120, 30);
-    panel.add(btnSubmit4);
-    btnSubmit4.addActionListener(this);
     btnUpdate3 = new JButton("Update");
-btnUpdate3.setBounds(650, 500, 120, 30);
-panel.add(btnUpdate3);
-btnUpdate3.addActionListener(this);
+    btnUpdate3.setBounds(650, 500, 120, 30);
+    panel.add(btnUpdate3);
+    btnUpdate3.addActionListener(this);
+
 
     return panel;
 }
- private JPanel createOSPanel() {
+
+
+  private JPanel createNetAdPanel() {
 
     JPanel panel = new JPanel();
     panel.setLayout(null);
     panel.setBackground(Color.WHITE);
 
-    JLabel title = new JLabel("Operating System Attendance", SwingConstants.CENTER);
+    JLabel title = new JLabel("Network Administration Attendance", SwingConstants.CENTER);
+    title.setBounds(0, 10, 760, 40);
     panel.add(title);
 
     panel.add(createLabel("Name", 80, 80));
@@ -299,12 +248,56 @@ for (int i = 0; i < 10; i++) {
 
     int y = yStart + (i * 35);
 
-    JTextField name = addField(panel, "", 80, y, 100, 30);
-    JTextField w1 = addField(panel, "", 200, y, 70, 30);
-    JTextField w2 = addField(panel, "", 280, y, 70, 30);
-    JTextField w3 = addField(panel, "", 360, y, 70, 30);
-    JTextField w4 = addField(panel, "", 440, y, 70, 30);
-    JTextField w5 = addField(panel, "", 520, y, 70, 30);
+    netName[i] = addField(panel, "", 80, y, 100, 30);
+
+    for (int j = 0; j < 5; j++) {
+       netWeek[i][j] =
+            addField(panel, "", 200 + (j * 80), y, 70, 30);
+    }
+}
+
+    btnSubmit4 = new JButton("Submit");
+    btnSubmit4.setBounds(520, 500, 120, 30);
+    panel.add(btnSubmit4);
+    btnSubmit4.addActionListener(this);
+    
+    btnUpdate4 = new JButton("Update");
+btnUpdate4.setBounds(650, 500, 120, 30);
+panel.add(btnUpdate4);
+btnUpdate4.addActionListener(this);
+
+
+    return panel;
+}
+ private JPanel createOSPanel() {
+
+    JPanel panel = new JPanel();
+    panel.setLayout(null);
+    panel.setBackground(Color.WHITE);
+
+    JLabel title = new JLabel("Operating System Attendance", SwingConstants.CENTER);
+    title.setBounds(0, 10, 760, 40);
+    panel.add(title);
+
+    panel.add(createLabel("Name", 80, 80));
+    panel.add(createLabel("Week 1", 200, 80));
+    panel.add(createLabel("Week2 ", 280, 80));
+    panel.add(createLabel("Week 3", 360, 80));
+    panel.add(createLabel("Week 4", 440, 80));
+    panel.add(createLabel("Week 5", 520, 80));
+
+    int yStart = 120;
+
+for (int i = 0; i < 10; i++) {
+
+    int y = yStart + (i * 35);
+
+    osName[i] = addField(panel, "", 80, y, 100, 30);
+
+    for (int j = 0; j < 5; j++) {
+       osWeek[i][j] =
+            addField(panel, "", 200 + (j * 80), y, 70, 30);
+    }
 }
 
     btnSubmit5 = new JButton("Submit");
@@ -312,20 +305,18 @@ for (int i = 0; i < 10; i++) {
     panel.add(btnSubmit5);
     btnSubmit5.addActionListener(this);
     
-    btnUpdate4 = new JButton("Update");
-btnUpdate4.setBounds(650, 500, 120, 30);
-panel.add(btnUpdate4);
-btnUpdate4.addActionListener(this);
+    btnUpdate5 = new JButton("Update");
+btnUpdate5.setBounds(650, 500, 120, 30);
+panel.add(btnUpdate5);
+btnUpdate5.addActionListener(this);
+
 
     return panel;
 }
      
     
     
-    
-
-    // ================= SUBMIT =================
-    @Override
+  
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == btnback) {
@@ -335,243 +326,188 @@ btnUpdate4.addActionListener(this);
 
 else if (e.getSource() == btnSubmit) {
 
-    try {
+    String sql = "INSERT INTO oopattendance (Name, Week1, Week2, Week3, Week4, Week5) VALUES (?,?,?,?,?,?)";
 
-        Class.forName("com.mysql.cj.jdbc.Driver");
+    try (Connection conn = DriverManager.getConnection(
+            "jdbc:mysql://localhost:3306/schoolsystemdb",
+            "root",
+            "");
+         PreparedStatement pst = conn.prepareStatement(sql)) {
 
-        Connection conn = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/schoolsystemdb",
-                "root",
-                ""
-        );
+        int inserted = 0;
 
-        String sql = "INSERT INTO oopattendance (name, week1, week2, week3,week4,week5) VALUES (?,?,?,?,?,?)";
+        for (int i = 0; i < 10; i++) {
 
-        PreparedStatement pst = conn.prepareStatement(sql);
+            String name = oopName[i].getText().trim();
 
-       for (int i = 0; i < 10; i++) {
+            if (name.isEmpty()) continue;
 
-    if (oopName[i].getText().trim().isEmpty()) {
-        continue;
-    }
+            pst.setString(1, name);
+            pst.setString(2, oopWeek[i][0].getText().trim());
+            pst.setString(3, oopWeek[i][1].getText().trim());
+            pst.setString(4, oopWeek[i][2].getText().trim());
+            pst.setString(5, oopWeek[i][3].getText().trim());
+            pst.setString(6, oopWeek[i][4].getText().trim());
 
-    pst.setString(1, oopName[i].getText());
-    pst.setString(2, oopWeek[i][0].getText());
-    pst.setString(3, oopWeek[i][1].getText());
-    pst.setString(4, oopWeek[i][2].getText());
-    pst.setString(5, oopWeek[i][3].getText());
-    pst.setString(6, oopWeek[i][4].getText());
-
-    pst.executeUpdate();
-}
-
-        pst.executeUpdate();
+            pst.executeUpdate();
+            inserted++;
+        }
 
         JOptionPane.showMessageDialog(this,
-                "OOP Attendance saved successfully!");
-
-        pst.close();
-        conn.close();
+                "Inserted rows: " + inserted);
 
     } catch (Exception ex) {
-    JOptionPane.showMessageDialog(
-        this,
-        "Unable to save attendance. Please check the fields and try again.",
-        "Save Error",
-        JOptionPane.ERROR_MESSAGE
-    );
-
-    ex.printStackTrace();
-}
+        ex.printStackTrace();
+        JOptionPane.showMessageDialog(this,
+                "DB Error: " + ex.getMessage());
+    }
 }
 else if (e.getSource() == btnSubmit2) {
+    String sql = "INSERT INTO integattendance (Name, Week1, Week2, Week3, Week4, Week5) VALUES (?,?,?,?,?,?)";
 
-    try {
+    try (Connection conn = DriverManager.getConnection(
+            "jdbc:mysql://localhost:3306/schoolsystemdb",
+            "root",
+            "");
+         PreparedStatement pst = conn.prepareStatement(sql)) {
 
-        Class.forName("com.mysql.cj.jdbc.Driver");
+        int inserted = 0;
 
-        Connection conn = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/schoolsystemdb",
-                "root",
-                ""
-        );
+        for (int i = 0; i < 10; i++) {
 
-        String sql = "INSERT INTO integpattendance (name, week1, week2, week3,week4,week5) VALUES (?,?,?,?,?,?)";
+            String name = integName[i].getText().trim();
 
-        PreparedStatement pst = conn.prepareStatement(sql);
+            if (name.isEmpty()) continue;
 
-       for (int i = 0; i < 10; i++) {
+            pst.setString(1, name);
+            pst.setString(2, integWeek[i][0].getText().trim());
+            pst.setString(3, integWeek[i][1].getText().trim());
+            pst.setString(4, integWeek[i][2].getText().trim());
+            pst.setString(5, integWeek[i][3].getText().trim());
+            pst.setString(6, integWeek[i][4].getText().trim());
 
-    if (integName[i].getText().trim().isEmpty()) {
-        continue;
-    }
-
-    pst.setString(1, integName[i].getText());
-    pst.setString(2, integWeek[i][0].getText());
-    pst.setString(3, integWeek[i][1].getText());
-    pst.setString(4, integWeek[i][2].getText());
-    pst.setString(5, integWeek[i][3].getText());
-    pst.setString(6, integWeek[i][4].getText());
-
-    pst.executeUpdate();
-}
-
-        pst.executeUpdate();
+            pst.executeUpdate();
+            inserted++;
+        }
 
         JOptionPane.showMessageDialog(this,
-                "Integrative Attendance saved successfully!");
-
-        pst.close();
-        conn.close();
+                "Inserted rows: " + inserted);
 
     } catch (Exception ex) {
-    JOptionPane.showMessageDialog(
-        this,
-        "Unable to save attendance. Please check the fields and try again.",
-        "Save Error",
-        JOptionPane.ERROR_MESSAGE
-    );
-
-    ex.printStackTrace();
-}
-}
-         else if (e.getSource() == btnSubmit3) {
-
-    try {
-
-        Class.forName("com.mysql.cj.jdbc.Driver");
-
-        Connection conn = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/schoolsystemdb",
-                "root",
-                ""
-        );
-
-        String sql = "INSERT INTO cpattendance (name, week1, week2,week3,week4,week5) VALUES (?,?,?,?,?,?)";
-
-        PreparedStatement pst = conn.prepareStatement(sql);
-
-         for (int i = 0; i < 10; i++) {
-
-    if (cpName[i].getText().trim().isEmpty()) {
-        continue;
-    }
-
-    pst.setString(1, cpName[i].getText());
-    pst.setString(2, cpWeek[i][0].getText());
-    pst.setString(3, cpWeek[i][1].getText());
-    pst.setString(4, cpWeek[i][2].getText());
-    pst.setString(5, cpWeek[i][3].getText());
-    pst.setString(6, cpWeek[i][4].getText());
-
-    pst.executeUpdate();
-}
-
-        pst.executeUpdate();
-
-        JOptionPane.showMessageDialog(this,
-                "OOP Attendance saved successfully!");
-
-        pst.close();
-        conn.close();
-
-    } catch (Exception ex) {
-        JOptionPane.showMessageDialog(this,
-                "Error: " + ex.getMessage());
         ex.printStackTrace();
+        JOptionPane.showMessageDialog(this,
+                "DB Error: " + ex.getMessage());
     }
 }
-        
+else if (e.getSource() == btnSubmit3) {
+String sql = "INSERT INTO cpattendance (Name, Week1, Week2, Week3, Week4, Week5) VALUES (?,?,?,?,?,?)";
+
+    try (Connection conn = DriverManager.getConnection(
+            "jdbc:mysql://localhost:3306/schoolsystemdb",
+            "root",
+            "");
+         PreparedStatement pst = conn.prepareStatement(sql)) {
+
+        int inserted = 0;
+
+        for (int i = 0; i < 10; i++) {
+
+            String name = cpName[i].getText().trim();
+
+            if (name.isEmpty()) continue;
+
+            pst.setString(1, name);
+            pst.setString(2, cpWeek[i][0].getText().trim());
+            pst.setString(3, cpWeek[i][1].getText().trim());
+            pst.setString(4, cpWeek[i][2].getText().trim());
+            pst.setString(5, cpWeek[i][3].getText().trim());
+            pst.setString(6, cpWeek[i][4].getText().trim());
+
+            pst.executeUpdate();
+            inserted++;
+        }
+
+        JOptionPane.showMessageDialog(this,
+                "Inserted rows: " + inserted);
+
+    } catch (Exception ex) {
+        ex.printStackTrace();
+        JOptionPane.showMessageDialog(this,
+                "DB Error: " + ex.getMessage());
+    }
+} 
 else if (e.getSource() == btnSubmit4) {
+String sql = "INSERT INTO netattendance (Name, Week1, Week2, Week3, Week4, Week5) VALUES (?,?,?,?,?,?)";
 
-    try {
+    try (Connection conn = DriverManager.getConnection(
+            "jdbc:mysql://localhost:3306/schoolsystemdb",
+            "root",
+            "");
+         PreparedStatement pst = conn.prepareStatement(sql)) {
 
-        Class.forName("com.mysql.cj.jdbc.Driver");
+        int inserted = 0;
 
-        Connection conn = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/schoolsystemdb",
-                "root",
-                ""
-        );
+        for (int i = 0; i < 10; i++) {
 
-        String sql = "INSERT INTO netattendance (name, week1, week2,week3,week4,week5) VALUES (?,?,?,?,?,?)";
+            String name = netName[i].getText().trim();
 
-        PreparedStatement pst = conn.prepareStatement(sql);
+            if (name.isEmpty()) continue;
 
-         for (int i = 0; i < 10; i++) {
+            pst.setString(1, name);
+            pst.setString(2, netWeek[i][0].getText().trim());
+            pst.setString(3, netWeek[i][1].getText().trim());
+            pst.setString(4, netWeek[i][2].getText().trim());
+            pst.setString(5, netWeek[i][3].getText().trim());
+            pst.setString(6, netWeek[i][4].getText().trim());
 
-    if (netName[i].getText().trim().isEmpty()) {
-        continue;
-    }
-
-    pst.setString(1, netName[i].getText());
-    pst.setString(2, netWeek[i][0].getText());
-    pst.setString(3, netWeek[i][1].getText());
-    pst.setString(4, netWeek[i][2].getText());
-    pst.setString(5, netWeek[i][3].getText());
-    pst.setString(6, netWeek[i][4].getText());
-
-    pst.executeUpdate();
-}
-
-        pst.executeUpdate();
+            pst.executeUpdate();
+            inserted++;
+        }
 
         JOptionPane.showMessageDialog(this,
-                "OOP Attendance saved successfully!");
-
-        pst.close();
-        conn.close();
+                "Inserted rows: " + inserted);
 
     } catch (Exception ex) {
-        JOptionPane.showMessageDialog(this,
-                "Error: " + ex.getMessage());
         ex.printStackTrace();
+        JOptionPane.showMessageDialog(this,
+                "DB Error: " + ex.getMessage());
     }
 }
-          else if (e.getSource() == btnSubmit5) {
+         else if (e.getSource() == btnSubmit5) {
+String sql = "INSERT INTO osattendance (Name, Week1, Week2, Week3, Week4, Week5) VALUES (?,?,?,?,?,?)";
 
-    try {
+    try (Connection conn = DriverManager.getConnection(
+            "jdbc:mysql://localhost:3306/schoolsystemdb",
+            "root",
+            "");
+         PreparedStatement pst = conn.prepareStatement(sql)) {
 
-        Class.forName("com.mysql.cj.jdbc.Driver");
+        int inserted = 0;
 
-        Connection conn = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/schoolsystemdb",
-                "root",
-                ""
-        );
+        for (int i = 0; i < 10; i++) {
 
-        String sql = "INSERT INTO osattendance (name, week1, week2,week3,week4,week5) VALUES (?,?,?,?,?,?)";
+            String name = osName[i].getText().trim();
 
-        PreparedStatement pst = conn.prepareStatement(sql);
+            if (name.isEmpty()) continue;
 
-         for (int i = 0; i < 10; i++) {
+            pst.setString(1, name);
+            pst.setString(2, osWeek[i][0].getText().trim());
+            pst.setString(3, osWeek[i][1].getText().trim());
+            pst.setString(4, osWeek[i][2].getText().trim());
+            pst.setString(5, osWeek[i][3].getText().trim());
+            pst.setString(6, osWeek[i][4].getText().trim());
 
-    if (osName[i].getText().trim().isEmpty()) {
-        continue;
-    }
-
-    pst.setString(1, osName[i].getText());
-    pst.setString(2, osWeek[i][0].getText());
-    pst.setString(3, osWeek[i][1].getText());
-    pst.setString(4, osWeek[i][2].getText());
-    pst.setString(5, osWeek[i][3].getText());
-    pst.setString(6, osWeek[i][4].getText());
-
-    pst.executeUpdate();
-}
-
-        pst.executeUpdate();
+            pst.executeUpdate();
+            inserted++;
+        }
 
         JOptionPane.showMessageDialog(this,
-                "OOP Attendance saved successfully!");
-
-        pst.close();
-        conn.close();
+                "Inserted rows: " + inserted);
 
     } catch (Exception ex) {
-        JOptionPane.showMessageDialog(this,
-                "Error: " + ex.getMessage());
         ex.printStackTrace();
+        JOptionPane.showMessageDialog(this,
+                "DB Error: " + ex.getMessage());
     }
 }
 
@@ -591,7 +527,7 @@ else if (e.getSource() == btnSubmit4) {
             cardLayout.show(pnlMain, "OS");
         }
         
-       else if (e.getSource() == btnUpdate) {
+    else if (e.getSource() == btnUpdate) {
 
     try {
         Class.forName("com.mysql.cj.jdbc.Driver");
